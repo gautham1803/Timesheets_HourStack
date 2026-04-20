@@ -1,0 +1,78 @@
+HOURSTACK- COMPLETE PAGE & NAVIGATION HIERARCHY
+============================================================
+
+This document literally maps every single Sidebar Navigation item, Header, and Page available in the application right now.
+
+I. EMPLOYEE PANEL (SIDEBAR NAV ITEMS)
+-------------------------------------
+1. Dashboard (/)
+   - Header: Overview & Quick Stats
+   - Features: Weekly progress ring, recent time entries, quick-log action, and unsubmitted timesheet alerts.
+
+2. My Times (/my-times)
+   - Header: Daily Time Tracker
+   - Features: The primary "Brutal minimalist" form to log time, select projects, toggle billable flags, and view today's specific logged tasks.
+
+3. Weekly View (/week)
+   - Header: Weekly Timesheet
+   - Features: Groups the entire week's time logs into blocks. Shows total hours per day vs target. Includes the critical "Submit for Approval" button.
+
+4. Calendar (/calendar)
+   - Header: Monthly Work Calendar
+   - Features: A visual grid mapping out when and where time was logged across the entire month.
+
+5. Absence (/absence)
+   - Header: Leave & PTO
+   - Features: Displays holiday/vacation balance. Form to request new time off (Sick, PTO, Unpaid).
+
+6. Projects (/tasks)
+   - Header: Assigned Projects
+   - Features: Lists all projects the employee is assigned to.
+   - Sub-page (/tasks/:id): Detailed view of a specific project, its total budget, and personal hour contribution.
+
+7. Settings (/settings)
+   - Header: Preferences
+   - Features: Global Dark/Light mode toggle, Avatar update, Name/Timezone settings.
+
+
+II. MANAGER PANEL (SIDEBAR NAV ITEMS)
+-------------------------------------
+(Managers see a completely different sidebar when toggling into Manager Mode)
+
+1. Dashboard (/) -> Resolves to Manager Dashboard
+   - Header: Team Overview
+   - Features: High-level analytics of total team spend, missing timesheets across the team, and global budget health.
+
+2. Approvals (/manager/approvals)
+   - Header: Timesheet Approvals
+   - Features: Command center showing all employee timesheets that have been submitted but wait for review. Allows one-click Approve or Reject (which unlocks it for the employee).
+
+3. Team (/manager/team)
+   - Header: Team Members
+   - Features: Directory of all supervised employees. Shows their current weekly progress, expected targets, and allows profile management.
+
+4. Leave Approvals (/manager/leave)
+   - Header: Leave Requests
+   - Features: Inbox for reviewing and approving/denying employee PTO and sick leave requests. 
+
+5. Projects (/manager/projects)
+   - Header: Project Management
+   - Features: Matrix to create new projects, assign budgets, set deadlines, and assign specific employees to specific projects.
+
+6. Reports (/manager/reports)
+   - Header: PDF Generation & Reporting
+   - Features: Analytics engine to generate and export professional, client-ready PDF timesheet reports and CSV data-dumps.
+
+7. Settings (/settings)
+   * Shared with employee view.
+
+
+III. GLOBAL / EXTERNAL UI ELEMENTS
+-------------------------------------
+1. Top Header Navbar
+   - Features: Current Role Badge (Manager/Employee), Notification Bell Dropdown (shows real-time approval/rejection updates).
+
+2. HourStack AI (Right Edge Dock)
+   - Features: A frosted glass vertical tab docked to the far right. 
+   - Click or `Ctrl+/` opens the slide-out Agentic Assistant.
+   - Supports Tool Calling (can fetch API metrics directly) and Rich Previews (requires user to click "Approve" inside chat before sending bulk team reminders).

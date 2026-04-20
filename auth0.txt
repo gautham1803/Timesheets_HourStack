@@ -1,0 +1,53 @@
+# Auth0 Implementation Plan
+
+We need to transition the Tymelytics app from its current "mock/bypass" authentication state into a secure, fully-integrated Auth0 system connecting both the React frontend and FastAPI backend.
+
+## User Review Required
+
+You will need to create and configure an Auth0 Application and an API in your Auth0 dashboard. I cannot do this automatically. Please review the "Auth0 Dashboard Setup" section below. After you create them, you'll need to provide me with the **Domain**, **Client ID**, and **API Audience**.
+
+## Phase 1: Auth0 Dashboard Setup (Manual Work for You)
+Before I rewrite the code, you need to configure your Auth0 Tenant:
+
+1. **Create an API (Backend):**
+   - Go to Applications > APIs > Create API.
+   - Name: `Tymelytics API`
+   - Identifier (Audience): `https://api.tymelytics.com` (can be anything, it's just an identifier).
+   - Signing Algorithm: `RS256`
+2. **Create a Single Page Application (Frontend):**
+   - Go to Applications > Create Application > Single Page Web Applications.
+   - Name: `Tymelytics Web App`
+   - Settings > Allowed Callback URLs: `http://localhost:5173`
+   - Settings > Allowed Logout URLs: `http://localhost:5173`
+   - Settings > Allowed Web Origins: `http://localhost:5173`
+
+## Phase 2: Frontend Integration
+I will handle the following changes in the React frontend codebase:
+
+### Install Auth0 SDK
+- Install the official library: `npm install @auth0/auth0-react`
+
+### Rewrite `AuthProvider.tsx`
+- Rip out the mock `localStorage` setup.
+- Wrap the app using `Auth0Provider`.
+- Expose properties seamlessly matching our existing app UI controls (`loginWithRedirect`, `logout`, `user`, etc.).
+
+### Update API Interceptor
+- Currently, the API uses a custom fast header `X-User-Role`.
+- I will switch this to automatically request the JWT Auth0 Token securely in the background using `getAccessTokenSilently()` and inject it via the standard `Authorization: Bearer <TOKEN>` header.
+
+## Phase 3: Backend Integration
+
+### Enable Security Modes
+- Toggle our existing `AUTH_ENABLED=false` to `true`.
+- Safely populate `AUTH0_DOMAIN` and `AUTH0_AUDIENCE` into the backend settings.
+
+### Update `auth.py`
+- Our backend already has the security mechanisms modeled and ready (`HTTPBearer`, `JWT Verification`), but I'll ensure it smoothly reads the correct claims and verifies the RSA Keys without blocking normal operations.
+
+## Open Questions
+
+Please confirm once you have created the Auth0 Tenant. If you are ready, provide me with:
+1. Formatted Domain URL (e.g. `dev-xxx.us.auth0.com`)
+2. The Frontend Application Client ID
+3. The Backend API Identifier (Audience)
